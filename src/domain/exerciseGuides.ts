@@ -78,6 +78,12 @@ export const EXERCISE_GUIDES: Record<string, ExerciseGuide> = {
     tips: ["膝を軽く曲げ、背中をまっすぐのまま上体を45度くらいまで前に倒す", "バーをおへその方へ引き、肩甲骨を寄せる（腕ではなく肘を後ろに引く意識）", "上体を起こして反動を使わない。下ろすときもゆっくり"],
     caution: "背中が丸まると腰を痛めやすい。軽い重さでフォームを固めてから",
   },
+  assisted_dips: {
+    primary: ["大胸筋（下のほう）", "上腕三頭筋"],
+    secondary: ["三角筋（前側）"],
+    tips: ["補助（アシスト）の重さが軽いほど、きつくなる。少しずつ軽くして自力のディップスを目指す", "膝をパッドにのせ、バーを握って腕を伸ばしたところから始める", "少し前傾して、肘が90度くらいになるまで体を下ろし、押し上げる"],
+    caution: "肩に痛みが出る人は、深く下ろしすぎない",
+  },
   assisted_chin: {
     primary: ["広背筋"],
     secondary: ["上腕二頭筋", "大円筋", "僧帽筋（下）"],
@@ -210,7 +216,7 @@ export const EXERCISE_VIDEO_IDS = new Set([
   "leg_press", "leg_extension", "leg_curl", "shoulder_press", "lateral_raise", "dumbbell_curl", "triceps_pushdown", "ab_crunch", "hanging_leg_raise",
   "one_arm_db_row", "standing_db_press",
   "bent_knee_situp", "floor_crunch", "twist_crunch", "front_plank", "twist_leg_raise", "seated_knee_up",
-  "close_grip_bench", "incline_chest_press", "cable_crossover", "dips", "bent_over_row",
+  "close_grip_bench", "incline_chest_press", "cable_crossover", "dips", "assisted_dips", "bent_over_row",
   "bodyweight_squat", "back_extension", "db_bench_press", "bulgarian_squat_barbell",
 ]);
 
