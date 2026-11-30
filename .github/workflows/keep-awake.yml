@@ -3,7 +3,8 @@
 # GitHub の定期実行は、利用の少ないリポジトリだと何時間も遅れることがある（5分ごとに設定しても1日数回しか動かない）。
 # そこで、1回動いたらおよそ5時間40分、その中で5分ごとにアクセスし続け、終わる直前に自分で次の実行を始める（リレー）。
 # 定期実行はリレーが途切れたときの保険。
-# 無料枠（月750時間）を使い切らないよう、日本時間の 2時〜6時 はアクセスしない（夜中は休ませる）。
+# 無料枠（月750時間、もう1つのアプリ busters と共有）を使い切らないよう、起こしておくのは
+# 日本時間の 13時30分〜23時 だけ（1日9.5時間、月およそ300時間）。それ以外の時間は、開いたときに起きる。
 name: keep-awake
 
 on:
@@ -29,12 +30,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
-      - name: 5分ごとにアクセス（日本時間2時〜6時は休む）
+      - name: 5分ごとにアクセス（日本時間13時30分〜23時だけ）
         run: |
           end=$(( $(date +%s) + ${{ inputs.minutes || '340' }}*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
-            h=$(TZ=Asia/Tokyo date +%H)
-            if [ "$h" -lt 2 ] || [ "$h" -ge 6 ]; then
+            m=$(( 10#$(TZ=Asia/Tokyo date +%H) * 60 + 10#$(TZ=Asia/Tokyo date +%M) ))
+            if [ "$m" -ge 810 ] && [ "$m" -lt 1380 ]; then
               curl -fsS -o /dev/null --max-time 90 https://muscle-quest.onrender.com/api/version && echo "$(TZ=Asia/Tokyo date +%H:%M) ok" || echo "$(TZ=Asia/Tokyo date +%H:%M) failed"
             fi
             sleep 300
