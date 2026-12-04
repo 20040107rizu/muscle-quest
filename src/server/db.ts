@@ -21,7 +21,9 @@ export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`db ${fn} ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  return (await res.json()) as T;
+  // 何も返さない関数（returns void）は中身が空で返ってくる
+  const text = await res.text();
+  return (text ? JSON.parse(text) : null) as T;
 }
 
 /** 端末の合言葉はそのまま保存せず、ハッシュにする */
